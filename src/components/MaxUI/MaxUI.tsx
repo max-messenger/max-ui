@@ -17,6 +17,7 @@ export const MaxUI = forwardRef<HTMLDivElement, MaxUIProps>((props, ref) => {
     children,
     className,
     colorScheme: colorSchemeProp,
+    colorTheme = 'base',
     platform = isIos() ? 'ios' : 'android',
     resetBody = false
   } = props;
@@ -28,8 +29,9 @@ export const MaxUI = forwardRef<HTMLDivElement, MaxUIProps>((props, ref) => {
 
   const config = useMemo<MaxUIContextInterface>(() => ({
     colorScheme,
+    colorTheme,
     platform
-  }), [colorScheme, platform]);
+  }), [colorScheme, colorTheme, platform]);
 
   useEffect(() => {
     if (!resetBody) return;
@@ -45,6 +47,8 @@ export const MaxUI = forwardRef<HTMLDivElement, MaxUIProps>((props, ref) => {
     styles.MaxUI,
     styles[`MaxUI_colorScheme_${colorScheme}`],
     styles[`MaxUI_platform_${platform}`],
+    // Для базовой темы токены не переопределяются — DOM и стили остаются как без colorTheme
+    colorTheme !== 'base' && styles[`MaxUI_colorTheme_${colorTheme}`],
     className
   );
 

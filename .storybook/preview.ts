@@ -24,6 +24,7 @@ const preview: Preview = {
   initialGlobals: {
     cartesian: null,
     theme: 'light',
+    colorTheme: 'base',
     platform: 'ios',
     withMaxUiWrapper: true
   }

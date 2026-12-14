@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 
-import { useAppearanceClassNames } from '../../hooks';
+import { useAppearanceClassNames } from '../../../../hooks';
 import { type SelectDropdownWidth } from '../../types';
 import styles from './SelectContent.module.scss';
 

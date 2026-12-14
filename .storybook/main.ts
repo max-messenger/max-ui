@@ -14,6 +14,7 @@ const config: StorybookConfig = {
     '@storybook/addon-docs',
     resolve(__dirname, './addons/theme'),
     resolve(__dirname, './addons/platform'),
+    resolve(__dirname, './addons/color-theme'),
     resolve(__dirname, './addons/variants')
   ],
   framework: {

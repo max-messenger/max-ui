@@ -1,3 +1,6 @@
+@use 'sass:map';
+
+@use '../../styles/variables/color-themes';
 @use '../../styles/variables/common';
 @use '../../styles/variables/sizes';
 @use '../../styles/variables/appearance';
@@ -35,6 +38,17 @@
 
     &_dark {
       @include appearance.darkPalette;
+    }
+  }
+
+  // Цветовая тема переопределяет часть токенов палитры. Классы схемы и темы лежат на одном
+  // элементе (корень MaxUI или панель в портале), поэтому селектор составной:
+  // два класса гарантируют приоритет над &_colorScheme_* независимо от порядка в разметке
+  @each $scheme in (light, dark) {
+    @each $theme in map.keys(color-themes.$color-themes) {
+      &_colorScheme_#{$scheme}#{&}_colorTheme_#{$theme} {
+        @include color-themes.colorThemePalette($theme, $scheme);
+      }
     }
   }
 }

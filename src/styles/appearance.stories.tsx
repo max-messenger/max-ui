@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { type CSSProperties, type ReactElement } from 'react';
 
+import { Button, Checkbox, Counter, MaxUI, Radio, Switch } from '../index';
+import { type ColorSchemeType, type ColorThemeType } from '../types';
+
 const checkerboard: CSSProperties = {
   backgroundImage:
     'linear-gradient(45deg, #c8c8c8 25%, transparent 25%),' +
@@ -206,4 +209,54 @@ export const StatesPalette: Story = {
 };
 export const TextPalette: Story = {
   render: () => (<PaletteGroup variables={palette.Text} title='Text' />)
+};
+
+const themes: ColorThemeType[] = ['base', 'nature', 'neon', 'moscow', 'lebedev', 'feb23', 'mar8'];
+const themeTitles: Record<ColorThemeType, string> = {
+  base: 'Base',
+  nature: 'Nature',
+  neon: 'Neon',
+  moscow: 'Moscow',
+  lebedev: 'Lebedev',
+  feb23: '23 февраля',
+  mar8: '8 марта'
+};
+
+const ThemeShowcase = ({ theme, colorScheme }: { theme: ColorThemeType, colorScheme: ColorSchemeType }): ReactElement => (
+  <MaxUI colorScheme={colorScheme} colorTheme={theme}>
+    <section style={{ padding: 16, borderRadius: 12, backgroundColor: 'var(--background-primary)' }}>
+      <h2 style={{ margin: '0 0 12px', fontSize: 15, color: 'var(--text-primary)' }}>{themeTitles[theme]}</h2>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+        <Button size="small" variant="primary">Primary</Button>
+        <Button size="small" variant="secondary">Secondary</Button>
+        <Button size="small" variant="secondary-contrast">Contrast</Button>
+        <Button size="small" variant="destructive">Destructive</Button>
+        <Button size="small" variant="ghost">Ghost</Button>
+        <Counter value={3} />
+        <Counter value={1500} variant="default" />
+        <Switch checked />
+        <Checkbox checked onChange={() => {}}>Checkbox</Checkbox>
+        <Radio checked onChange={() => {}}>Radio</Radio>
+      </div>
+      <div style={{ display: 'flex', gap: 16, marginTop: 12, fontSize: 13 }}>
+        <span style={{ color: 'var(--text-primary)' }}>text-primary</span>
+        <span style={{ color: 'var(--text-secondary)' }}>text-secondary</span>
+        <span style={{ color: 'var(--text-tertiary)' }}>text-tertiary</span>
+        <span style={{ color: 'var(--text-themed)' }}>text-themed</span>
+      </div>
+    </section>
+  </MaxUI>
+);
+
+// Цветовая тема передаётся напрямую в MaxUI, чтобы показать все темы рядом.
+// Светлая или тёмная палитра берётся из переключателя Theme на панели инструментов
+export const ColorThemes: Story = {
+  parameters: { withMaxUiWrapper: false },
+  render: (_args, context) => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))', gap: 16, padding: 16 }}>
+      {themes.map((theme) => (
+        <ThemeShowcase key={theme} colorScheme={context.globals.theme} theme={theme} />
+      ))}
+    </div>
+  )
 };

@@ -1,3 +1,4 @@
+export * from './use-appearance-class-names';
 export * from './use-button-like-props';
 export * from './use-callback-ref';
 export * from './use-color-scheme';

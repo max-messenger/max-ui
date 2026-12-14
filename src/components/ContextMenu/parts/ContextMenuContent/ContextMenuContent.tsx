@@ -1,27 +1,24 @@
 import { clsx } from 'clsx';
 import { forwardRef, type HTMLAttributes } from 'react';
 
-import maxUiStyles from '../../../MaxUI/MaxUI.module.scss';
-import { useAppearance } from '../../../MaxUI/MaxUIContext';
+import { useAppearanceClassNames } from '../../../../hooks';
 import styles from './ContextMenuContent.module.scss';
 
 export type ContextMenuContentProps = HTMLAttributes<HTMLDivElement>;
 
-// Панель меню рендерится через портал в document.body и выпадает из области токенов корня MaxUI,
-// поэтому палитра и платформенные классы MaxUI применяются к панели повторно — так цвета,
-// размеры и типографика (включая тёмную тему) работают внутри портала
 export const ContextMenuContent = forwardRef<HTMLDivElement, ContextMenuContentProps>((props, forwardedRef) => {
   const { children, className, ...rest } = props;
 
-  const { platform, colorScheme } = useAppearance();
+  // Панель рендерится через портал в document.body и выпадает из области токенов корня MaxUI,
+  // поэтому классы оформления MaxUI применяются к панели повторно (см. useAppearanceClassNames)
+  const appearanceClassNames = useAppearanceClassNames();
 
   return (
     <div
       ref={forwardedRef}
       role="menu"
       className={clsx(
-        maxUiStyles[`MaxUI_colorScheme_${colorScheme}`],
-        maxUiStyles[`MaxUI_platform_${platform}`],
+        appearanceClassNames,
         styles.ContextMenuContent,
         className
       )}
