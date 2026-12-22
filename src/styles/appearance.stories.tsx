@@ -14,6 +14,7 @@ const checkerboard: CSSProperties = {
 type PaletteGroupName =
   | 'Background'
   | 'Button'
+  | 'BottomSheet'
   | 'Controls'
   | 'Counter'
   | 'Divider'
@@ -53,6 +54,7 @@ const palette: Record<PaletteGroupName, string[]> = {
     '--counter-menu'
   ],
   Divider: ['--divider-primary', '--divider-secondary'],
+  BottomSheet: ['--bottom-sheet-handle'],
   Gradients: [
     '--gradients-loading-icon-contrast-filled',
     '--gradients-loading-icon-contrast-transparent',
@@ -191,6 +193,9 @@ export const CounterPalette: Story = {
 };
 export const DividerPalette: Story = {
   render: () => (<PaletteGroup variables={palette.Divider} title='Divider' />)
+};
+export const BottomSheetPalette: Story = {
+  render: () => (<PaletteGroup variables={palette.BottomSheet} title='BottomSheet' />)
 };
 export const GradientsPalette: Story = {
   render: () => (<PaletteGroup variables={palette.Gradients} title='Gradients' />)
