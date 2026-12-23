@@ -32,7 +32,7 @@
 }
 
 .Textarea__textarea::placeholder {
-  color: var(--text-secondary);
+  color: var(--text-tertiary);
 
   .Textarea_disabled & {
     color: var(--states-text-primary-disabled);
