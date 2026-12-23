@@ -3,6 +3,14 @@
 Все заметные изменения этого проекта задокументированы в этом файле.
 Формат основан на [Conventional Commits](https://conventionalcommits.org).
 
+## [0.9.3](https://github.com/max-messenger/max-ui/compare/v0.9.2...v0.9.3) (2026-12-23)
+
+### 🐛 Исправления
+
+* **doc:** small fix ([bd1af6f](https://github.com/max-messenger/max-ui/commit/bd1af6f990f3af2f1de10812dcce85f090d326d0))
+* **TextArea:** Исправлен цвет плейсхолдера ([dbd6bce](https://github.com/max-messenger/max-ui/commit/dbd6bceb37c841d82be860313f6b558a1d28d552))
+* **BottomSheet:** Исправлены стили хендлера ([e9dade1](https://github.com/max-messenger/max-ui/commit/e9dade15cff1d0f00f9f9ad770bcf2dbe4744b67))
+
 ## [0.9.2](https://github.com/max-messenger/max-ui/compare/v0.9.1...v0.9.2) (2026-11-06)
 
 ### 🐛 Исправления
