@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="300" viewBox="0 0 920 300" role="img" aria-label="MAX UI">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e2a4a"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="candy" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="24" height="24" fill="#ffffff"/>
+      <rect width="12" height="24" fill="#e11d48"/>
+    </pattern>
+    <style>
+      .snow {
+        fill: #ffffff;
+        animation: fall 9s linear infinite;
+      }
+      .snow:nth-child(odd) { animation-duration: 12s; }
+      .snow.s1 { animation-delay: 0s; }
+      .snow.s2 { animation-delay: -3s; }
+      .snow.s3 { animation-delay: -6s; }
+      .snow.s4 { animation-delay: -1.5s; }
+      .snow.s5 { animation-delay: -4.5s; }
+      .snow.s6 { animation-delay: -8s; }
+      .snow.s7 { animation-delay: -2.5s; }
+      .snow.s8 { animation-delay: -7s; }
+      .flake {
+        stroke: #cfe3ff;
+        stroke-width: 2;
+        stroke-linecap: round;
+        animation: twinkle 3s ease-in-out infinite;
+      }
+      .flake.f2 { animation-delay: -1s; }
+      .flake.f3 { animation-delay: -2s; }
+      @keyframes fall {
+        from { transform: translateY(-20px); opacity: 0; }
+        10%  { opacity: 0.9; }
+        90%  { opacity: 0.9; }
+        to   { transform: translateY(320px); opacity: 0; }
+      }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <!-- фон -->
+  <rect x="0" y="0" width="920" height="300" rx="16" fill="url(#bg)"/>
+  <rect x="0" y="0" width="920" height="300" rx="16" fill="url(#shine)"/>
+
+  <!-- ленточка сверху -->
+  <g>
+    <polygon points="40,18 60,29 40,40" fill="#be123c"/>
+    <polygon points="880,18 860,29 880,40" fill="#be123c"/>
+    <rect x="52" y="18" width="816" height="22" fill="url(#candy)"/>
+  </g>
+
+  <!-- падающий снег -->
+  <g>
+    <circle class="snow s1" cx="90"  cy="0" r="3"/>
+    <circle class="snow s2" cx="170" cy="0" r="2"/>
+    <circle class="snow s3" cx="250" cy="0" r="4"/>
+    <circle class="snow s4" cx="330" cy="0" r="2.5"/>
+    <circle class="snow s5" cx="410" cy="0" r="3.5"/>
+    <circle class="snow s6" cx="490" cy="0" r="2"/>
+    <circle class="snow s7" cx="570" cy="0" r="3"/>
+    <circle class="snow s8" cx="650" cy="0" r="2.5"/>
+    <circle class="snow s2" cx="730" cy="0" r="4"/>
+    <circle class="snow s4" cx="810" cy="0" r="2"/>
+    <circle class="snow s6" cx="860" cy="0" r="3"/>
+  </g>
+
+  <!-- снежинки-звёздочки -->
+  <g class="flake f1" transform="translate(150,130)">
+    <line x1="-14" y1="0" x2="14" y2="0"/>
+    <line x1="-7" y1="-12" x2="7" y2="12"/>
+    <line x1="-7" y1="12" x2="7" y2="-12"/>
+  </g>
+  <g class="flake f2" transform="translate(770,120)">
+    <line x1="-12" y1="0" x2="12" y2="0"/>
+    <line x1="-6" y1="-10" x2="6" y2="10"/>
+    <line x1="-6" y1="10" x2="6" y2="-10"/>
+  </g>
+  <g class="flake f3" transform="translate(230,190)">
+    <line x1="-9" y1="0" x2="9" y2="0"/>
+    <line x1="-4.5" y1="-8" x2="4.5" y2="8"/>
+    <line x1="-4.5" y1="8" x2="4.5" y2="-8"/>
+  </g>
+  <g class="flake f1" transform="translate(690,200)">
+    <line x1="-9" y1="0" x2="9" y2="0"/>
+    <line x1="-4.5" y1="-8" x2="4.5" y2="8"/>
+    <line x1="-4.5" y1="8" x2="4.5" y2="-8"/>
+  </g>
+
+  <!-- заголовок -->
+  <text x="460" y="160" text-anchor="middle"
+        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-size="72" font-weight="800" letter-spacing="6"
+        fill="#ffffff">MAX UI</text>
+  <text x="460" y="215" text-anchor="middle"
+        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-size="22" font-weight="500" letter-spacing="2"
+        fill="#9fb4d8">Библиотека React-компонентов</text>
+</svg>
