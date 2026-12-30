@@ -3,6 +3,12 @@
 Все заметные изменения этого проекта задокументированы в этом файле.
 Формат основан на [Conventional Commits](https://conventionalcommits.org).
 
+## [0.9.4](https://github.com/max-messenger/max-ui/compare/v0.9.3...v0.9.4) (2026-12-30)
+
+### 🐛 Исправления
+
+* **CellSimple:** Исправлен gap в CellSimple content ([31303b9](https://github.com/max-messenger/max-ui/commit/31303b917691a4b5bf944716bc53d69fd324f859))
+
 ## [0.9.3](https://github.com/max-messenger/max-ui/compare/v0.9.2...v0.9.3) (2026-12-23)
 
 ### 🐛 Исправления
